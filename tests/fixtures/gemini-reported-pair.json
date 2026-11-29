@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "proposalId": "prop-20t-40t-gear-pair",
+  "baseRevision": "0",
+  "explanation": "Create a 20T and 40T external spur gear pair (module 2 mm) at 60 mm center distance with 1200 RPM, 1 N*m input and 100% efficiency.",
+  "operations": [
+    {
+      "type": "add",
+      "definitionId": "spur.v1",
+      "name": "Pinion 20T",
+      "ref": "gear1",
+      "pose": {"position": [0, 0, 0], "rotation": [0, 0, 0]},
+      "properties": {"teeth": 20, "moduleMm": 2, "faceWidthMm": 8, "boreMm": 10, "pressureAngleDeg": 20, "profileShift": 0}
+    },
+    {
+      "type": "add",
+      "definitionId": "spur.v1",
+      "presetId": "spur.40t-m2",
+      "name": "Gear 40T",
+      "ref": "gear2",
+      "pose": {"position": [60, 0, 0], "rotation": [0, 0, 0]},
+      "properties": {"teeth": 40, "moduleMm": 2, "faceWidthMm": 8, "boreMm": 10, "pressureAngleDeg": 20, "profileShift": 0}
+    },
+    {
+      "type": "connect",
+      "connection": {
+        "id": "mesh-1",
+        "kind": "external-mesh",
+        "driver": {"instanceId": "gear1", "portId": "mesh"},
+        "driven": {"instanceId": "gear2", "portId": "mesh"},
+        "efficiency": 1
+      }
+    },
+    {"type": "input", "input": {"version": 1, "inputRpm": 1200, "torqueNm": 1, "efficiency": 1}}
+  ]
+}

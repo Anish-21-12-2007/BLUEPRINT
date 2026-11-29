@@ -1,0 +1,39 @@
+{
+  "name": "blueprint-engineering",
+  "productName": "Blueprint",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Local-first 3D mechanical engineering assembly editor with deterministic rotational simulation",
+  "main": "dist/main/index.cjs",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.desktop.json --noEmit",
+    "pretest": "node -e \"require('electron')\"",
+    "test": "vitest run",
+    "build": "npm run typecheck && tsc -p tsconfig.desktop.json && vite build && vite build --config vite.project.config.ts && vite build --config vite.ai.config.ts",
+    "start": "npm run build && electron .",
+    "package": "npm run build && node scripts/package.mjs",
+    "test:desktop": "npm run build && electron tests/desktop.cjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "electron": "45.5.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  },
+  "type": "module"
+}
